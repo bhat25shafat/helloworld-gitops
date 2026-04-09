@@ -13,8 +13,8 @@ Run from `gitops-repo`:
 ```
 
 Open:
-- Argo CD UI: `https://localhost:8080`
-- Kubernetes Dashboard: `https://localhost:8443`
+- Argo CD UI: `https://localhost:28080`
+- Kubernetes Dashboard: `https://localhost:28443`
 
 ## 2. Login Details
 ### Argo CD login
