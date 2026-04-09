@@ -1,0 +1,47 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: helloworld
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - env: dev
+            namespace: dev
+            replicas: "1"
+            imageTag: "0.1.0"
+            serviceType: ClusterIP
+          - env: staging
+            namespace: staging
+            replicas: "2"
+            imageTag: "0.1.0"
+            serviceType: ClusterIP
+  template:
+    metadata:
+      name: "helloworld-{{env}}"
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/<your-user>/gitops-repo.git
+        targetRevision: main
+        path: helm-charts/helloworld
+        helm:
+          parameters:
+            - name: replicaCount
+              value: "{{replicas}}"
+            - name: image.tag
+              value: "{{imageTag}}"
+            - name: service.type
+              value: "{{serviceType}}"
+            - name: env.APP_ENV
+              value: "{{env}}"
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{namespace}}"
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
