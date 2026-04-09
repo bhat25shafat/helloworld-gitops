@@ -23,7 +23,7 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com/<your-user>/gitops-repo.git
+        repoURL: https://github.com/bhat25shafat/helloworld-gitops.git
         targetRevision: main
         path: helm-charts/helloworld
         helm:
